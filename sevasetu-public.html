@@ -1,0 +1,1135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>SevaSetu Public</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f2f5f1;
+        --surface: #ffffff;
+        --surface-2: #ebf0e9;
+        --ink: #17251e;
+        --muted: #5a6b60;
+        --line: #d7ded4;
+        --brand: #0b6b4a;
+        --brand-dark: #084f36;
+        --brand-ink: #ffffff;
+        --accent: #dd7a1e;
+        --danger: #b3261e;
+        --danger-bg: #fdecea;
+        --ok-bg: #dcf2e2;
+        --ok-ink: #146c2e;
+        --prog-bg: #dfeafd;
+        --prog-ink: #1d4fa1;
+        --sub-bg: #fceecd;
+        --sub-ink: #8a5a00;
+        --shadow: 0 1px 2px rgba(16, 40, 28, .06), 0 8px 24px rgba(16, 40, 28, .06);
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e130f;
+          --surface: #161d17;
+          --surface-2: #1e2820;
+          --ink: #e7efe8;
+          --muted: #9db1a1;
+          --line: #2c3a2f;
+          --brand: #1d9d6c;
+          --brand-dark: #25b57d;
+          --brand-ink: #ffffff;
+          --accent: #f09a3e;
+          --danger: #ff9d94;
+          --danger-bg: #3a1d1a;
+          --ok-bg: #173d24;
+          --ok-ink: #7fd79b;
+          --prog-bg: #1b2c4d;
+          --prog-ink: #9dbcf5;
+          --sub-bg: #40330f;
+          --sub-ink: #f2c86b;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+          color-scheme: dark;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Mukta", "Segoe UI", system-ui, -apple-system, sans-serif;
+        font-size: 17px;
+        line-height: 1.45;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, select, input, textarea { font: inherit; color: inherit; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+
+      /* ---------- Header ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 20;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-inner {
+        max-width: 760px; margin: 0 auto; padding: 10px 16px;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+      }
+      .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; min-width: 0; }
+      .brand-mark {
+        width: 42px; height: 42px; flex: 0 0 auto; border-radius: 12px;
+        background: var(--brand); display: grid; place-items: center;
+      }
+      .brand-mark svg { display: block; }
+      .brand-name { font-size: 1.28rem; font-weight: 800; line-height: 1.05; letter-spacing: .2px; }
+      .brand-name .pub { color: var(--brand); }
+      .brand-sub { font-size: .82rem; color: var(--muted); line-height: 1.2; }
+      .lang-switch { display: flex; flex-wrap: wrap; gap: 6px; }
+      .lang-switch button {
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: 6px 13px; min-height: 2.4rem;
+        font-weight: 600; font-size: .92rem; cursor: pointer;
+      }
+      .lang-switch button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+
+      main { max-width: 760px; margin: 0 auto; padding: 16px 16px 40px; }
+
+      /* ---------- Notice ---------- */
+      .notice {
+        display: flex; gap: 10px; align-items: flex-start;
+        background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: 14px; padding: 12px 14px; margin-bottom: 16px;
+        font-size: .95rem;
+      }
+      .notice svg { flex: 0 0 auto; margin-top: 2px; }
+      .notice p { margin: 0; }
+      .notice strong { display: block; font-size: .98rem; }
+
+      /* ---------- Tabs ---------- */
+      .tabs {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 6px; margin-bottom: 18px; box-shadow: var(--shadow);
+      }
+      .tabs button {
+        border: 0; background: transparent; border-radius: 10px; cursor: pointer;
+        font-weight: 700; font-size: .98rem; padding: 8px 4px; color: var(--muted);
+      }
+      .tabs button[aria-selected="true"] { background: var(--brand); color: var(--brand-ink); }
+
+      /* ---------- Cards & forms ---------- */
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        padding: 20px; box-shadow: var(--shadow); margin-bottom: 16px;
+      }
+      h1 { font-size: 1.45rem; margin: 0 0 4px; line-height: 1.2; }
+      h2 { font-size: 1.15rem; margin: 0 0 10px; }
+      .sub { color: var(--muted); margin: 0 0 16px; font-size: .98rem; }
+      .field { margin-bottom: 14px; }
+      label { display: block; font-weight: 700; margin-bottom: 6px; font-size: .98rem; }
+      input[type="text"], input[type="tel"], input[type="password"], select, textarea {
+        width: 100%; padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 10px;
+        background: var(--surface); font-size: 16px;
+      }
+      textarea { min-height: 96px; resize: vertical; }
+      input:focus, select:focus, textarea:focus { outline: 2px solid var(--brand); outline-offset: 1px; border-color: var(--brand); }
+      .err { color: var(--danger); font-size: .9rem; margin-top: 5px; display: none; }
+      .err.show { display: block; }
+      .form-error {
+        display: none; background: var(--danger-bg); color: var(--danger);
+        border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; font-weight: 600;
+      }
+      .form-error.show { display: block; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border: 0; border-radius: 12px; cursor: pointer; font-weight: 700;
+        padding: 10px 18px; min-height: 2.9rem; text-decoration: none;
+      }
+      .btn-primary { background: var(--brand); color: var(--brand-ink); width: 100%; font-size: 1.05rem; }
+      .btn-primary:active { background: var(--brand-dark); }
+      .btn-ghost { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+      .btn-small { min-height: 2.5rem; padding: 6px 14px; font-size: .95rem; }
+      .hidden { display: none !important; }
+
+      /* ---------- Receipt ---------- */
+      .receipt { text-align: center; }
+      .receipt .tick {
+        width: 58px; height: 58px; margin: 0 auto 10px; border-radius: 50%;
+        background: var(--ok-bg); display: grid; place-items: center;
+      }
+      .track-id {
+        font-size: 1.7rem; font-weight: 800; letter-spacing: 1.5px;
+        background: var(--surface-2); border: 1.5px dashed var(--brand);
+        border-radius: 12px; padding: 12px 8px; margin: 12px 0 6px; word-break: break-all;
+      }
+      .receipt-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+      .receipt-actions .btn { flex: 1 1 150px; }
+
+      /* ---------- Complaint cards / timeline ---------- */
+      .chip {
+        display: inline-block; padding: 3px 11px; border-radius: 999px;
+        font-size: .85rem; font-weight: 700; white-space: nowrap;
+      }
+      .chip-submitted { background: var(--sub-bg); color: var(--sub-ink); }
+      .chip-progress { background: var(--prog-bg); color: var(--prog-ink); }
+      .chip-resolved { background: var(--ok-bg); color: var(--ok-ink); }
+      .comp-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+      .comp-id { font-weight: 800; letter-spacing: .6px; font-size: 1.02rem; }
+      .comp-cat { font-weight: 700; font-size: 1.05rem; margin: 2px 0 6px; }
+      .meta { display: grid; gap: 3px; font-size: .95rem; margin-bottom: 10px; }
+      .meta .k { color: var(--muted); font-weight: 600; }
+      .desc { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; font-size: .97rem; white-space: pre-wrap; word-break: break-word; }
+      .timeline { display: flex; margin: 18px 2px 6px; }
+      .step { flex: 1; text-align: center; position: relative; padding-top: 20px; font-size: .82rem; font-weight: 600; color: var(--muted); }
+      .step::before {
+        content: ""; position: absolute; top: 7px; left: 50%; transform: translateX(-50%);
+        width: 15px; height: 15px; border-radius: 50%;
+        background: var(--surface); border: 3px solid var(--line); z-index: 1;
+      }
+      .step::after {
+        content: ""; position: absolute; top: 13px; left: calc(-50% + 10px); right: calc(50% + 10px);
+        height: 3px; background: var(--line);
+      }
+      .step:first-child::after { display: none; }
+      .step.done { color: var(--ink); }
+      .step.done::before { background: var(--brand); border-color: var(--brand); }
+      .step.done::after { background: var(--brand); }
+      .history { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+      .history h3 { font-size: .95rem; margin: 0 0 8px; }
+      .hist-item { display: flex; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: .94rem; }
+      .hist-item:last-child { border-bottom: 0; }
+      .hist-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex: 0 0 auto; margin-top: 7px; }
+      .hist-when { color: var(--muted); font-size: .85rem; }
+      .hist-remark { white-space: pre-wrap; word-break: break-word; }
+      .empty {
+        text-align: center; color: var(--muted); padding: 26px 14px;
+        border: 1.5px dashed var(--line); border-radius: 14px; background: var(--surface);
+      }
+      .empty strong { display: block; color: var(--ink); font-size: 1.05rem; margin-bottom: 4px; }
+
+      /* ---------- Officer ---------- */
+      .pin-card { max-width: 430px; margin: 0 auto; }
+      .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+      @media (min-width: 620px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+      .stat {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 14px; box-shadow: var(--shadow);
+      }
+      .stat .num { font-size: 1.8rem; font-weight: 800; line-height: 1.1; }
+      .stat .lbl { color: var(--muted); font-size: .9rem; font-weight: 600; }
+      .cat-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: .97rem; }
+      .cat-row .cat-name { flex: 0 0 38%; font-weight: 600; }
+      .cat-row .bar-wrap { flex: 1; height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+      .cat-row .bar { height: 100%; background: var(--brand); border-radius: 999px; min-width: 0; }
+      .cat-row .cat-num { flex: 0 0 2ch; text-align: right; font-weight: 800; }
+      .filters { display: grid; gap: 12px; }
+      @media (min-width: 620px) { .filters { grid-template-columns: 1fr 1fr; } }
+      .officer-actions { display: grid; gap: 10px; margin-top: 12px; }
+      @media (min-width: 620px) {
+        .officer-actions { grid-template-columns: 170px 1fr auto; align-items: end; }
+        .officer-actions .field { margin-bottom: 0; }
+      }
+      .updated-msg { color: var(--ok-ink); font-weight: 700; font-size: .92rem; margin-top: 8px; display: none; }
+      .updated-msg.show { display: block; }
+      .dash-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+      footer { max-width: 760px; margin: 0 auto; padding: 0 16px 28px; color: var(--muted); font-size: .88rem; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round">
+              <path d="M3 17a9 6.5 0 0 1 18 0" />
+              <path d="M3 17h18" />
+              <path d="M7.5 17v-3.2M12 17v-4.4M16.5 17v-3.2" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">SevaSetu <span class="pub">Public</span></div>
+            <div class="brand-sub" data-i18n="brandTag"></div>
+          </div>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language / भाषा / भाषा">
+          <button type="button" data-lang="hi">हिंदी</button>
+          <button type="button" data-lang="en">English</button>
+          <button type="button" data-lang="hinglish">Hinglish</button>
+          <button type="button" data-lang="mr">मराठी</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="notice" role="note">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" />
+        </svg>
+        <p><strong data-i18n="deviceNoteTitle"></strong><span data-i18n="deviceNote"></span></p>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="SevaSetu">
+        <button type="button" role="tab" id="tab-file" data-tab="file" aria-selected="true" data-i18n="tabFile"></button>
+        <button type="button" role="tab" id="tab-track" data-tab="track" aria-selected="false" data-i18n="tabTrack"></button>
+        <button type="button" role="tab" id="tab-officer" data-tab="officer" aria-selected="false" data-i18n="tabOfficer"></button>
+      </nav>
+
+      <!-- ============ FILE ============ -->
+      <section id="panel-file" role="tabpanel" aria-labelledby="tab-file">
+        <div class="card" id="file-card">
+          <h1 data-i18n="fileTitle"></h1>
+          <p class="sub" data-i18n="fileSub"></p>
+          <div class="form-error" id="file-form-error" role="alert"></div>
+          <form id="file-form" novalidate>
+            <div class="field">
+              <label for="f-category" data-i18n="lblCategory"></label>
+              <select id="f-category"></select>
+              <div class="err" id="err-category"></div>
+            </div>
+            <div class="field">
+              <label for="f-ward" data-i18n="lblWard"></label>
+              <input type="text" id="f-ward" maxlength="60" autocomplete="off" data-i18n-ph="phWard" />
+              <div class="err" id="err-ward"></div>
+            </div>
+            <div class="field">
+              <label for="f-location" data-i18n="lblLocation"></label>
+              <input type="text" id="f-location" maxlength="120" autocomplete="off" data-i18n-ph="phLocation" />
+              <div class="err" id="err-location"></div>
+            </div>
+            <div class="field">
+              <label for="f-desc" data-i18n="lblDesc"></label>
+              <textarea id="f-desc" maxlength="500" data-i18n-ph="phDesc"></textarea>
+              <div class="err" id="err-desc"></div>
+            </div>
+            <div class="field">
+              <label for="f-mobile" data-i18n="lblMobile"></label>
+              <input type="tel" id="f-mobile" inputmode="numeric" autocomplete="tel" maxlength="13" data-i18n-ph="phMobile" />
+              <div class="err" id="err-mobile"></div>
+            </div>
+            <button type="submit" class="btn btn-primary" data-i18n="btnSubmit"></button>
+          </form>
+        </div>
+
+        <div class="card receipt hidden" id="receipt-card">
+          <div class="tick" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--ok-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5" /></svg>
+          </div>
+          <h2 data-i18n="receiptTitle"></h2>
+          <div style="color:var(--muted);font-weight:600" data-i18n="receiptIdLbl"></div>
+          <div class="track-id" id="receipt-id"></div>
+          <p class="sub" style="margin-bottom:0" data-i18n="receiptNote"></p>
+          <div class="receipt-actions">
+            <button type="button" class="btn btn-ghost" id="btn-copy-id" data-i18n="btnCopyId"></button>
+            <button type="button" class="btn btn-primary" id="btn-track-this" style="width:auto" data-i18n="btnTrackThis"></button>
+            <button type="button" class="btn btn-ghost" id="btn-file-another" data-i18n="btnFileAnother"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TRACK ============ -->
+      <section id="panel-track" role="tabpanel" aria-labelledby="tab-track" class="hidden">
+        <div class="card">
+          <h1 data-i18n="trackTitle"></h1>
+          <p class="sub" data-i18n="trackSub"></p>
+          <form id="track-form" novalidate>
+            <div class="field">
+              <label for="t-query" data-i18n="lblTrack"></label>
+              <input type="text" id="t-query" maxlength="20" autocomplete="off" data-i18n-ph="phTrack" />
+              <div class="err" id="err-track"></div>
+            </div>
+            <button type="submit" class="btn btn-primary" data-i18n="btnTrack"></button>
+          </form>
+        </div>
+        <div id="track-results"></div>
+      </section>
+
+      <!-- ============ OFFICER ============ -->
+      <section id="panel-officer" role="tabpanel" aria-labelledby="tab-officer" class="hidden">
+
+        <div class="card pin-card" id="pin-set-card">
+          <h1 data-i18n="pinSetTitle"></h1>
+          <p class="sub" data-i18n="pinSetSub"></p>
+          <div class="form-error" id="pin-set-error" role="alert"></div>
+          <form id="pin-set-form" novalidate>
+            <div class="field">
+              <label for="p-new" data-i18n="lblNewPin"></label>
+              <input type="password" id="p-new" inputmode="numeric" maxlength="6" autocomplete="new-password" data-i18n-ph="phPin" />
+            </div>
+            <div class="field">
+              <label for="p-confirm" data-i18n="lblConfirmPin"></label>
+              <input type="password" id="p-confirm" inputmode="numeric" maxlength="6" autocomplete="new-password" data-i18n-ph="phPin" />
+            </div>
+            <button type="submit" class="btn btn-primary" data-i18n="btnSetPin"></button>
+          </form>
+        </div>
+
+        <div class="card pin-card hidden" id="pin-enter-card">
+          <h1 data-i18n="pinEnterTitle"></h1>
+          <p class="sub" data-i18n="pinEnterSub"></p>
+          <div class="form-error" id="pin-enter-error" role="alert"></div>
+          <form id="pin-enter-form" novalidate>
+            <div class="field">
+              <label for="p-pin" data-i18n="lblPin"></label>
+              <input type="password" id="p-pin" inputmode="numeric" maxlength="6" autocomplete="current-password" data-i18n-ph="phPin" />
+            </div>
+            <button type="submit" class="btn btn-primary" data-i18n="btnUnlock"></button>
+          </form>
+        </div>
+
+        <div id="dashboard" class="hidden">
+          <div class="dash-head" style="margin-bottom:14px">
+            <h1 style="margin:0" data-i18n="dashTitle"></h1>
+            <button type="button" class="btn btn-ghost btn-small" id="btn-logout" data-i18n="btnLogout"></button>
+          </div>
+          <div class="stats">
+            <div class="stat"><div class="num" id="stat-total">0</div><div class="lbl" data-i18n="statTotal"></div></div>
+            <div class="stat"><div class="num" id="stat-submitted">0</div><div class="lbl" data-i18n="statSubmitted"></div></div>
+            <div class="stat"><div class="num" id="stat-progress">0</div><div class="lbl" data-i18n="statProgress"></div></div>
+            <div class="stat"><div class="num" id="stat-resolved">0</div><div class="lbl" data-i18n="statResolved"></div></div>
+          </div>
+          <div class="card">
+            <h2 data-i18n="catStatsTitle"></h2>
+            <div id="cat-stats"></div>
+          </div>
+          <div class="card">
+            <div class="filters">
+              <div class="field" style="margin:0">
+                <label for="flt-status" data-i18n="lblFilterStatus"></label>
+                <select id="flt-status"></select>
+              </div>
+              <div class="field" style="margin:0">
+                <label for="flt-category" data-i18n="lblFilterCategory"></label>
+                <select id="flt-category"></select>
+              </div>
+            </div>
+          </div>
+          <div id="officer-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer data-i18n="footerNote"></footer>
+
+    <script>
+      "use strict";
+      /* ================= i18n ================= */
+      var I18N = {
+        en: {
+          brandTag: "Civic Complaint Tracker for Indian cities",
+          deviceNoteTitle: "Your data stays on this device. ",
+          deviceNote: "Complaints are saved only in this browser (localStorage). There is no shared server, so complaints filed here are visible only on this device.",
+          tabFile: "File a Complaint", tabTrack: "Track Status", tabOfficer: "Officer",
+          fileTitle: "File a complaint",
+          fileSub: "Tell us what's wrong in your area. You will get a tracking ID instantly.",
+          lblCategory: "Category", lblWard: "Ward / Area", lblLocation: "Location (landmark or street)",
+          lblDesc: "Describe the problem", lblMobile: "Mobile number",
+          phWard: "e.g. Ward 12, Indira Nagar", phLocation: "e.g. Near bus stop, MG Road",
+          phDesc: "What is the problem, since when, and how serious is it?", phMobile: "10-digit mobile number",
+          selectCategory: "Select a category",
+          cat_pothole: "Pothole / Road", cat_garbage: "Garbage", cat_streetlight: "Streetlight",
+          cat_water: "Water Supply", cat_drainage: "Drainage", cat_other: "Other",
+          btnSubmit: "Submit complaint",
+          errCategory: "Please choose a category.", errWard: "Please enter your ward or area.",
+          errLocation: "Please enter the location.", errDesc: "Please describe the problem (at least 10 characters).",
+          errMobile: "Enter a valid 10-digit Indian mobile number.",
+          errRate: "Too many complaints from this number in the last hour. Please try again later.",
+          receiptTitle: "Complaint filed successfully", receiptIdLbl: "Your tracking ID",
+          receiptNote: "Save this ID to track your complaint. You can also track using your mobile number.",
+          btnCopyId: "Copy ID", copied: "Copied!", btnTrackThis: "Track this complaint", btnFileAnother: "File another complaint",
+          trackTitle: "Track your complaint",
+          trackSub: "Enter your tracking ID, or the mobile number used while filing.",
+          lblTrack: "Tracking ID or mobile number", phTrack: "e.g. SS-2026-123456 or 9876543210", btnTrack: "Track",
+          errTrackInput: "Enter a tracking ID or a 10-digit mobile number.",
+          notFoundTitle: "No complaint found",
+          notFoundMsg: "Check the tracking ID or mobile number and try again. Complaints are stored only on the device where they were filed.",
+          trackResultsTitle: "Your complaints",
+          status_submitted: "Submitted", status_progress: "In Progress", status_resolved: "Resolved",
+          filedOn: "Filed on", wardLbl: "Ward / Area", locLbl: "Location", mobLbl: "Mobile", descLbl: "Description",
+          historyTitle: "Updates", officerRemark: "Officer remark", currentStatus: "Current status",
+          officerTitle: "Officer section",
+          pinSetTitle: "Set your officer PIN",
+          pinSetSub: "First time here? Choose a 4–6 digit PIN. This is a demo PIN stored only on this device — it protects the officer view here, and is not a shared server dashboard.",
+          lblNewPin: "New PIN", lblConfirmPin: "Confirm PIN", phPin: "4–6 digits", btnSetPin: "Set PIN & continue",
+          errPinShort: "PIN must be 4–6 digits.", errPinMismatch: "The two PINs do not match. Try again.", pinSetOk: "PIN set. Welcome!",
+          pinEnterTitle: "Officer login",
+          pinEnterSub: "Enter the PIN you set on this device to open the officer section.",
+          lblPin: "PIN", btnUnlock: "Unlock",
+          errPinWrong: "Wrong PIN. {n} attempt(s) left before a 15-minute lock.",
+          errPinLocked: "Too many wrong attempts. Try again in {m} minute(s).",
+          dashTitle: "Officer dashboard", btnLogout: "Lock / Log out",
+          statTotal: "Total complaints", statSubmitted: "Submitted", statProgress: "In Progress", statResolved: "Resolved",
+          catStatsTitle: "Complaints by category",
+          lblFilterStatus: "Filter by status", lblFilterCategory: "Filter by category",
+          allStatuses: "All statuses", allCategories: "All categories",
+          lblStatus: "Status", lblRemark: "Officer remark", phRemark: "Add a remark for the citizen (optional)",
+          btnUpdate: "Update", updatedOk: "Updated.",
+          noComplaintsOfficer: "No complaints have been filed on this device yet.",
+          noComplaintsFilter: "No complaints match these filters.",
+          footerNote: "SevaSetu Public — a public demo. Data is stored only in your own browser on this device."
+        },
+        hi: {
+          brandTag: "भारतीय शहरों के लिए नागरिक शिकायत ट्रैकर",
+          deviceNoteTitle: "आपका डेटा इसी डिवाइस पर रहता है। ",
+          deviceNote: "शिकायतें केवल इस ब्राउज़र में (localStorage) सहेजी जाती हैं। कोई साझा सर्वर नहीं है, इसलिए यहाँ दर्ज शिकायतें केवल इसी डिवाइस पर दिखेंगी।",
+          tabFile: "शिकायत दर्ज करें", tabTrack: "स्थिति देखें", tabOfficer: "अधिकारी",
+          fileTitle: "शिकायत दर्ज करें",
+          fileSub: "अपने क्षेत्र की समस्या हमें बताएं। आपको तुरंत ट्रैकिंग ID मिलेगी।",
+          lblCategory: "श्रेणी", lblWard: "वार्ड / क्षेत्र", lblLocation: "स्थान (लैंडमार्क या सड़क)",
+          lblDesc: "समस्या का विवरण", lblMobile: "मोबाइल नंबर",
+          phWard: "जैसे: वार्ड 12, इंदिरा नगर", phLocation: "जैसे: बस स्टॉप के पास, MG रोड",
+          phDesc: "समस्या क्या है, कब से है, कितनी गंभीर है?", phMobile: "10 अंकों का मोबाइल नंबर",
+          selectCategory: "श्रेणी चुनें",
+          cat_pothole: "गड्ढा / सड़क", cat_garbage: "कचरा", cat_streetlight: "स्ट्रीट लाइट",
+          cat_water: "जल आपूर्ति", cat_drainage: "नाला / ड्रेनेज", cat_other: "अन्य",
+          btnSubmit: "शिकायत भेजें",
+          errCategory: "कृपया श्रेणी चुनें।", errWard: "कृपया अपना वार्ड या क्षेत्र लिखें।",
+          errLocation: "कृपया स्थान लिखें।", errDesc: "कृपया समस्या का विवरण लिखें (कम से कम 10 अक्षर)।",
+          errMobile: "सही 10 अंकों का भारतीय मोबाइल नंबर डालें।",
+          errRate: "इस नंबर से पिछले एक घंटे में बहुत अधिक शिकायतें आ चुकी हैं। कृपया बाद में फिर कोशिश करें।",
+          receiptTitle: "शिकायत सफलतापूर्वक दर्ज हो गई", receiptIdLbl: "आपकी ट्रैकिंग ID",
+          receiptNote: "अपनी शिकायत ट्रैक करने के लिए यह ID संभाल कर रखें। आप अपने मोबाइल नंबर से भी ट्रैक कर सकते हैं।",
+          btnCopyId: "ID कॉपी करें", copied: "कॉपी हो गया!", btnTrackThis: "इस शिकायत को ट्रैक करें", btnFileAnother: "एक और शिकायत दर्ज करें",
+          trackTitle: "अपनी शिकायत ट्रैक करें",
+          trackSub: "अपनी ट्रैकिंग ID, या शिकायत दर्ज करते समय इस्तेमाल किया गया मोबाइल नंबर डालें।",
+          lblTrack: "ट्रैकिंग ID या मोबाइल नंबर", phTrack: "जैसे: SS-2026-123456 या 9876543210", btnTrack: "ट्रैक करें",
+          errTrackInput: "ट्रैकिंग ID या 10 अंकों का मोबाइल नंबर डालें।",
+          notFoundTitle: "कोई शिकायत नहीं मिली",
+          notFoundMsg: "ट्रैकिंग ID या मोबाइल नंबर जांचकर फिर कोशिश करें। शिकायतें केवल उसी डिवाइस पर सहेजी जाती हैं जहाँ वे दर्ज की गई थीं।",
+          trackResultsTitle: "आपकी शिकायतें",
+          status_submitted: "प्राप्त हुई", status_progress: "कार्य प्रगति पर", status_resolved: "हल हो गई",
+          filedOn: "दर्ज की तारीख", wardLbl: "वार्ड / क्षेत्र", locLbl: "स्थान", mobLbl: "मोबाइल", descLbl: "विवरण",
+          historyTitle: "अपडेट", officerRemark: "अधिकारी की टिप्पणी", currentStatus: "वर्तमान स्थिति",
+          officerTitle: "अधिकारी अनुभाग",
+          pinSetTitle: "अपना अधिकारी PIN सेट करें",
+          pinSetSub: "पहली बार आए हैं? 4–6 अंकों का PIN चुनें। यह केवल इस डिवाइस पर सहेजा गया डेमो PIN है — यह इस डिवाइस पर अधिकारी दृश्य को सुरक्षित रखता है, कोई साझा सर्वर डैशबोर्ड नहीं है।",
+          lblNewPin: "नया PIN", lblConfirmPin: "PIN फिर से डालें", phPin: "4–6 अंक", btnSetPin: "PIN सेट करें और आगे बढ़ें",
+          errPinShort: "PIN 4–6 अंकों का होना चाहिए।", errPinMismatch: "दोनों PIN मेल नहीं खाते। फिर से कोशिश करें।", pinSetOk: "PIN सेट हो गया। स्वागत है!",
+          pinEnterTitle: "अधिकारी लॉगिन",
+          pinEnterSub: "अधिकारी अनुभाग खोलने के लिए इस डिवाइस पर सेट किया गया PIN डालें।",
+          lblPin: "PIN", btnUnlock: "खोलें",
+          errPinWrong: "गलत PIN। 15 मिनट के लॉक से पहले {n} कोशिश बाकी है।",
+          errPinLocked: "बहुत अधिक गलत कोशिशें। {m} मिनट बाद फिर कोशिश करें।",
+          dashTitle: "अधिकारी डैशबोर्ड", btnLogout: "लॉक / लॉग आउट",
+          statTotal: "कुल शिकायतें", statSubmitted: "प्राप्त हुई", statProgress: "प्रगति पर", statResolved: "हल हो गई",
+          catStatsTitle: "श्रेणी के अनुसार शिकायतें",
+          lblFilterStatus: "स्थिति से छाँटें", lblFilterCategory: "श्रेणी से छाँटें",
+          allStatuses: "सभी स्थितियाँ", allCategories: "सभी श्रेणियाँ",
+          lblStatus: "स्थिति", lblRemark: "अधिकारी टिप्पणी", phRemark: "नागरिक के लिए टिप्पणी जोड़ें (वैकल्पिक)",
+          btnUpdate: "अपडेट करें", updatedOk: "अपडेट हो गया।",
+          noComplaintsOfficer: "इस डिवाइस पर अभी तक कोई शिकायत दर्ज नहीं हुई है।",
+          noComplaintsFilter: "इन फ़िल्टर से कोई शिकायत मेल नहीं खाती।",
+          footerNote: "सेवासेतु पब्लिक — एक सार्वजनिक डेमो। डेटा केवल आपके अपने ब्राउज़र में, इसी डिवाइस पर सहेजा जाता है।"
+        },
+        hinglish: {
+          brandTag: "Indian cities ke liye Civic Complaint Tracker",
+          deviceNoteTitle: "Aapka data isi device par rehta hai. ",
+          deviceNote: "Complaints sirf is browser mein (localStorage) save hoti hain. Koi shared server nahi hai, isliye yahan file ki gayi complaints sirf isi device par dikhengi.",
+          tabFile: "Complaint File Karo", tabTrack: "Status Track Karo", tabOfficer: "Officer",
+          fileTitle: "Complaint file karo",
+          fileSub: "Apne area ki problem humein batao. Tumhe turant tracking ID milegi.",
+          lblCategory: "Category", lblWard: "Ward / Area", lblLocation: "Location (landmark ya gali)",
+          lblDesc: "Problem batao", lblMobile: "Mobile number",
+          phWard: "Jaise: Ward 12, Indira Nagar", phLocation: "Jaise: Bus stop ke paas, MG Road",
+          phDesc: "Problem kya hai, kab se hai, kitni badi hai?", phMobile: "10-digit mobile number",
+          selectCategory: "Category choose karo",
+          cat_pothole: "Gaddha / Road", cat_garbage: "Kachra", cat_streetlight: "Streetlight",
+          cat_water: "Paani Supply", cat_drainage: "Naala / Drainage", cat_other: "Other",
+          btnSubmit: "Complaint submit karo",
+          errCategory: "Pehle category choose karo.", errWard: "Apna ward ya area likho.",
+          errLocation: "Location likho.", errDesc: "Problem ke baare mein likho (kam se kam 10 characters).",
+          errMobile: "Sahi 10-digit Indian mobile number daalo.",
+          errRate: "Is number se pichhle 1 ghante mein bahut zyada complaints aa chuki hain. Thodi der baad try karo.",
+          receiptTitle: "Complaint file ho gayi", receiptIdLbl: "Aapki Tracking ID",
+          receiptNote: "Is ID ko save kar lo, status dekhne ke kaam aayegi. Aap mobile number se bhi track kar sakte ho.",
+          btnCopyId: "ID copy karo", copied: "Copy ho gaya!", btnTrackThis: "Is complaint ko track karo", btnFileAnother: "Ek aur complaint file karo",
+          trackTitle: "Apni complaint track karo",
+          trackSub: "Apni Tracking ID, ya complaint file karte time use kiya gaya mobile number daalo.",
+          lblTrack: "Tracking ID ya mobile number", phTrack: "Jaise: SS-2026-123456 ya 9876543210", btnTrack: "Track karo",
+          errTrackInput: "Tracking ID ya 10-digit mobile number daalo.",
+          notFoundTitle: "Koi complaint nahi mili",
+          notFoundMsg: "Tracking ID ya mobile number check karke phir try karo. Complaints sirf usi device par save hoti hain jahan file ki gayi thi.",
+          trackResultsTitle: "Aapki complaints",
+          status_submitted: "Submit ho gayi", status_progress: "Kaam chal raha hai", status_resolved: "Solve ho gayi",
+          filedOn: "File ki date", wardLbl: "Ward / Area", locLbl: "Location", mobLbl: "Mobile", descLbl: "Description",
+          historyTitle: "Updates", officerRemark: "Officer ki remark", currentStatus: "Abhi ka status",
+          officerTitle: "Officer section",
+          pinSetTitle: "Apna officer PIN set karo",
+          pinSetSub: "Pehli baar aaye ho? 4–6 digit ka PIN choose karo. Ye sirf is device par save hone wala demo PIN hai — ye is device par officer view ko protect karta hai, koi shared server dashboard nahi hai.",
+          lblNewPin: "Naya PIN", lblConfirmPin: "PIN dobara daalo", phPin: "4–6 digits", btnSetPin: "PIN set karo aur aage badho",
+          errPinShort: "PIN 4–6 digits ka hona chahiye.", errPinMismatch: "Dono PIN match nahi kar rahe. Phir se try karo.", pinSetOk: "PIN set ho gaya. Welcome!",
+          pinEnterTitle: "Officer login",
+          pinEnterSub: "Officer section kholne ke liye is device par set kiya gaya PIN daalo.",
+          lblPin: "PIN", btnUnlock: "Unlock karo",
+          errPinWrong: "Galat PIN. 15-minute lock se pehle {n} tries bachi hain.",
+          errPinLocked: "Bahut zyada galat tries. {m} minute baad phir try karo.",
+          dashTitle: "Officer dashboard", btnLogout: "Lock / Log out",
+          statTotal: "Total complaints", statSubmitted: "Submit hui", statProgress: "Kaam chal raha", statResolved: "Solve ho gayi",
+          catStatsTitle: "Category ke hisaab se complaints",
+          lblFilterStatus: "Status se filter karo", lblFilterCategory: "Category se filter karo",
+          allStatuses: "Saare status", allCategories: "Saari categories",
+          lblStatus: "Status", lblRemark: "Officer remark", phRemark: "Citizen ke liye remark add karo (optional)",
+          btnUpdate: "Update karo", updatedOk: "Update ho gaya.",
+          noComplaintsOfficer: "Is device par abhi tak koi complaint file nahi hui hai.",
+          noComplaintsFilter: "In filters se koi complaint match nahi karti.",
+          footerNote: "SevaSetu Public — ek public demo. Data sirf aapke apne browser mein, isi device par save hota hai."
+        },
+        mr: {
+          brandTag: "भारतीय शहरांसाठी नागरी तक्रार ट्रॅकर",
+          deviceNoteTitle: "तुमचा डेटा याच डिव्हाइसवर राहतो. ",
+          deviceNote: "तक्रारी फक्त या ब्राउझरमध्ये (localStorage) जतन होतात. कोणताही सामायिक सर्व्हर नाही, त्यामुळे येथे नोंदवलेल्या तक्रारी फक्त याच डिव्हाइसवर दिसतील.",
+          tabFile: "तक्रार नोंदवा", tabTrack: "स्थिती पहा", tabOfficer: "अधिकारी",
+          fileTitle: "तक्रार नोंदवा",
+          fileSub: "तुमच्या परिसरातील समस्या आम्हाला सांगा. तुम्हाला लगेच ट्रॅकिंग ID मिळेल.",
+          lblCategory: "प्रकार", lblWard: "प्रभाग / परिसर", lblLocation: "ठिकाण (खूण किंवा रस्ता)",
+          lblDesc: "समस्येचे वर्णन", lblMobile: "मोबाईल नंबर",
+          phWard: "उदा.: प्रभाग 12, इंदिरा नगर", phLocation: "उदा.: बस थांब्याजवळ, MG रोड",
+          phDesc: "समस्या काय आहे, कधीपासून आहे, किती गंभीर आहे?", phMobile: "10 अंकी मोबाईल नंबर",
+          selectCategory: "प्रकार निवडा",
+          cat_pothole: "खड्डा / रस्ता", cat_garbage: "कचरा", cat_streetlight: "रस्त्यावरील दिवा",
+          cat_water: "पाणीपुरवठा", cat_drainage: "गटार / ड्रेनेज", cat_other: "इतर",
+          btnSubmit: "तक्रार पाठवा",
+          errCategory: "कृपया प्रकार निवडा.", errWard: "कृपया तुमचा प्रभाग किंवा परिसर लिहा.",
+          errLocation: "कृपया ठिकाण लिहा.", errDesc: "कृपया समस्येचे वर्णन लिहा (किमान 10 अक्षरे).",
+          errMobile: "बरोबर 10 अंकी भारतीय मोबाईल नंबर टाका.",
+          errRate: "या नंबरवरून गेल्या एका तासात खूप तक्रारी आल्या आहेत. कृपया नंतर पुन्हा प्रयत्न करा.",
+          receiptTitle: "तक्रार यशस्वीपणे नोंदवली", receiptIdLbl: "तुमची ट्रॅकिंग ID",
+          receiptNote: "तुमची तक्रार ट्रॅक करण्यासाठी ही ID जपून ठेवा. तुम्ही तुमच्या मोबाईल नंबरनेही ट्रॅक करू शकता.",
+          btnCopyId: "ID कॉपी करा", copied: "कॉपी झाले!", btnTrackThis: "ही तक्रार ट्रॅक करा", btnFileAnother: "आणखी एक तक्रार नोंदवा",
+          trackTitle: "तुमची तक्रार ट्रॅक करा",
+          trackSub: "तुमची ट्रॅकिंग ID, किंवा तक्रार नोंदवताना वापरलेला मोबाईल नंबर टाका.",
+          lblTrack: "ट्रॅकिंग ID किंवा मोबाईल नंबर", phTrack: "उदा.: SS-2026-123456 किंवा 9876543210", btnTrack: "ट्रॅक करा",
+          errTrackInput: "ट्रॅकिंग ID किंवा 10 अंकी मोबाईल नंबर टाका.",
+          notFoundTitle: "कोणतीही तक्रार सापडली नाही",
+          notFoundMsg: "ट्रॅकिंग ID किंवा मोबाईल नंबर तपासून पुन्हा प्रयत्न करा. तक्रारी फक्त ज्या डिव्हाइसवर नोंदवल्या त्याच डिव्हाइसवर जतन होतात.",
+          trackResultsTitle: "तुमच्या तक्रारी",
+          status_submitted: "प्राप्त झाली", status_progress: "काम सुरू आहे", status_resolved: "निकाली काढली",
+          filedOn: "नोंदवल्याची तारीख", wardLbl: "प्रभाग / परिसर", locLbl: "ठिकाण", mobLbl: "मोबाईल", descLbl: "वर्णन",
+          historyTitle: "अपडेट्स", officerRemark: "अधिकाऱ्याची टिप्पणी", currentStatus: "सध्याची स्थिती",
+          officerTitle: "अधिकारी विभाग",
+          pinSetTitle: "तुमचा अधिकारी PIN सेट करा",
+          pinSetSub: "पहिल्यांदा आलात? 4–6 अंकी PIN निवडा. हा फक्त या डिव्हाइसवर जतन होणारा डेमो PIN आहे — हा या डिव्हाइसवरील अधिकारी दृश्य सुरक्षित ठेवतो, कोणताही सामायिक सर्व्हर डॅशबोर्ड नाही.",
+          lblNewPin: "नवीन PIN", lblConfirmPin: "PIN पुन्हा टाका", phPin: "4–6 अंक", btnSetPin: "PIN सेट करा आणि पुढे जा",
+          errPinShort: "PIN 4–6 अंकी असावा.", errPinMismatch: "दोन्ही PIN जुळत नाहीत. पुन्हा प्रयत्न करा.", pinSetOk: "PIN सेट झाला. स्वागत आहे!",
+          pinEnterTitle: "अधिकारी लॉगिन",
+          pinEnterSub: "अधिकारी विभाग उघडण्यासाठी या डिव्हाइसवर सेट केलेला PIN टाका.",
+          lblPin: "PIN", btnUnlock: "उघडा",
+          errPinWrong: "चुकीचा PIN. 15 मिनिटांच्या लॉकपूर्वी {n} प्रयत्न शिल्लक.",
+          errPinLocked: "खूप चुकीचे प्रयत्न. {m} मिनिटांनी पुन्हा प्रयत्न करा.",
+          dashTitle: "अधिकारी डॅशबोर्ड", btnLogout: "लॉक / लॉग आउट",
+          statTotal: "एकूण तक्रारी", statSubmitted: "प्राप्त झाल्या", statProgress: "काम सुरू", statResolved: "निकाली",
+          catStatsTitle: "प्रकारानुसार तक्रारी",
+          lblFilterStatus: "स्थितीनुसार निवडा", lblFilterCategory: "प्रकारानुसार निवडा",
+          allStatuses: "सर्व स्थिती", allCategories: "सर्व प्रकार",
+          lblStatus: "स्थिती", lblRemark: "अधिकारी टिप्पणी", phRemark: "नागरिकासाठी टिप्पणी जोडा (ऐच्छिक)",
+          btnUpdate: "अपडेट करा", updatedOk: "अपडेट झाले.",
+          noComplaintsOfficer: "या डिव्हाइसवर अजून कोणतीही तक्रार नोंदवली नाही.",
+          noComplaintsFilter: "या निवडीशी कोणतीही तक्रार जुळत नाही.",
+          footerNote: "सेवासेतू पब्लिक — एक सार्वजनिक डेमो. डेटा फक्त तुमच्या स्वतःच्या ब्राउझरमध्ये, याच डिव्हाइसवर जतन होतो."
+        }
+      };
+      var LOCALES = { en: "en-IN", hi: "hi-IN", hinglish: "en-IN", mr: "mr-IN" };
+      var CATEGORIES = ["pothole", "garbage", "streetlight", "water", "drainage", "other"];
+      var STATUSES = ["submitted", "progress", "resolved"];
+
+      /* ================= Storage ================= */
+      var K_COMPLAINTS = "sevasetu_public_complaints";
+      var K_PIN = "sevasetu_public_pin";
+      var K_LANG = "sevasetu_public_lang";
+      var K_GUARD = "sevasetu_public_guard";
+      function lsGet(key, fallback) {
+        try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+        catch (e) { return fallback; }
+      }
+      function lsSet(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* storage full/blocked */ }
+      }
+      function loadComplaints() { var c = lsGet(K_COMPLAINTS, []); return Array.isArray(c) ? c : []; }
+      function saveComplaints(list) { lsSet(K_COMPLAINTS, list); }
+
+      /* ================= State ================= */
+      var lang = lsGet(K_LANG, "en");
+      if (!I18N[lang]) lang = "en";
+      var officerUnlocked = false; /* in-memory only; reload re-locks */
+      var lastFiledId = null;
+      var lastTrackQuery = "";
+
+      function t(key) { return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key; }
+      function fmtDate(ts) {
+        try { return new Intl.DateTimeFormat(LOCALES[lang], { dateStyle: "medium", timeStyle: "short" }).format(new Date(ts)); }
+        catch (e) { return new Date(ts).toLocaleString(); }
+      }
+
+      /* ================= Sanitising / validation ================= */
+      function cleanText(s, maxLen) {
+        s = String(s == null ? "" : s);
+        s = s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, ""); /* control chars */
+        s = s.replace(/\s+/g, " ").trim();
+        if (s.length > maxLen) s = s.slice(0, maxLen);
+        return s;
+      }
+      function cleanMultiline(s, maxLen) {
+        s = String(s == null ? "" : s);
+        s = s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "");
+        s = s.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+        if (s.length > maxLen) s = s.slice(0, maxLen);
+        return s;
+      }
+      function normaliseMobile(raw) {
+        var d = String(raw || "").replace(/\D/g, "");
+        if (d.length === 12 && d.indexOf("91") === 0) d = d.slice(2);
+        else if (d.length === 11 && d.charAt(0) === "0") d = d.slice(1);
+        return d;
+      }
+      function validMobile(d) { return /^[6-9]\d{9}$/.test(d); }
+      function maskMobile(d) { return d && d.length >= 4 ? "••••••" + d.slice(-4) : "••••"; }
+
+      /* ================= DOM helpers (user text always via textContent) ================= */
+      function $(id) { return document.getElementById(id); }
+      function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text != null) n.textContent = text;
+        return n;
+      }
+      function showErr(id, msg) { var n = $(id); if (!n) return; n.textContent = msg || ""; n.classList.toggle("show", !!msg); }
+
+      /* ================= Language ================= */
+      function applyI18n() {
+        document.documentElement.lang = lang === "hinglish" ? "en" : lang;
+        var nodes = document.querySelectorAll("[data-i18n]");
+        for (var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute("data-i18n"));
+        var phs = document.querySelectorAll("[data-i18n-ph]");
+        for (var j = 0; j < phs.length; j++) phs[j].setAttribute("placeholder", t(phs[j].getAttribute("data-i18n-ph")));
+        var btns = document.querySelectorAll(".lang-switch button");
+        for (var k = 0; k < btns.length; k++) btns[k].setAttribute("aria-pressed", btns[k].getAttribute("data-lang") === lang ? "true" : "false");
+        buildCategorySelect($("f-category"), true);
+        buildFilterSelects();
+        if (lastTrackQuery) renderTrackResults(findComplaints(lastTrackQuery));
+        if (officerUnlocked) renderDashboard();
+      }
+      function setLang(l) {
+        if (!I18N[l]) return;
+        lang = l; lsSet(K_LANG, l); applyI18n();
+      }
+      function buildCategorySelect(sel, withPlaceholder) {
+        if (!sel) return;
+        var prev = sel.value;
+        sel.textContent = "";
+        if (withPlaceholder) {
+          var o = document.createElement("option");
+          o.value = ""; o.textContent = t("selectCategory"); sel.appendChild(o);
+        }
+        CATEGORIES.forEach(function (c) {
+          var opt = document.createElement("option");
+          opt.value = c; opt.textContent = t("cat_" + c); sel.appendChild(opt);
+        });
+        if (prev) sel.value = prev;
+      }
+      function buildFilterSelects() {
+        var fs = $("flt-status"), fc = $("flt-category");
+        if (fs) {
+          var pv = fs.value; fs.textContent = "";
+          var all = document.createElement("option"); all.value = ""; all.textContent = t("allStatuses"); fs.appendChild(all);
+          STATUSES.forEach(function (s) {
+            var o = document.createElement("option"); o.value = s; o.textContent = t("status_" + s); fs.appendChild(o);
+          });
+          fs.value = pv || "";
+        }
+        if (fc) {
+          var pc = fc.value; fc.textContent = "";
+          var allc = document.createElement("option"); allc.value = ""; allc.textContent = t("allCategories"); fc.appendChild(allc);
+          CATEGORIES.forEach(function (c) {
+            var o = document.createElement("option"); o.value = c; o.textContent = t("cat_" + c); fc.appendChild(o);
+          });
+          fc.value = pc || "";
+        }
+      }
+
+      /* ================= Tabs ================= */
+      function showTab(name) {
+        ["file", "track", "officer"].forEach(function (n) {
+          $("panel-" + n).classList.toggle("hidden", n !== name);
+          $("tab-" + n).setAttribute("aria-selected", n === name ? "true" : "false");
+        });
+        if (name === "officer") refreshOfficerGate();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* ================= Complaint rendering ================= */
+      function statusChip(status) { return el("span", "chip chip-" + status, t("status_" + status)); }
+      function metaRow(key, value) {
+        var row = el("div");
+        var k = el("span", "k", key + ": ");
+        row.appendChild(k);
+        row.appendChild(document.createTextNode(value));
+        return row;
+      }
+      function timeline(status) {
+        var idx = STATUSES.indexOf(status);
+        var wrap = el("div", "timeline");
+        STATUSES.forEach(function (s, i) {
+          var step = el("div", "step" + (i <= idx ? " done" : ""), t("status_" + s));
+          wrap.appendChild(step);
+        });
+        return wrap;
+      }
+      function complaintCard(c, forOfficer) {
+        var card = el("div", "card");
+        var head = el("div", "comp-head");
+        head.appendChild(el("span", "comp-id", c.id));
+        head.appendChild(statusChip(c.status));
+        card.appendChild(head);
+        card.appendChild(el("div", "comp-cat", t("cat_" + c.category)));
+        var meta = el("div", "meta");
+        meta.appendChild(metaRow(t("filedOn"), fmtDate(c.createdAt)));
+        meta.appendChild(metaRow(t("wardLbl"), c.ward));
+        meta.appendChild(metaRow(t("locLbl"), c.location));
+        meta.appendChild(metaRow(t("mobLbl"), maskMobile(c.mobile)));
+        card.appendChild(meta);
+        card.appendChild(el("div", "desc", c.description));
+
+        card.appendChild(timeline(c.status));
+
+        if (c.history && c.history.length) {
+          var hist = el("div", "history");
+          hist.appendChild(el("h3", null, t("historyTitle")));
+          c.history.slice().reverse().forEach(function (h) {
+            var item = el("div", "hist-item");
+            item.appendChild(el("span", "hist-dot"));
+            var body = el("div");
+            var line = el("div");
+            var b = el("strong", null, t("status_" + h.status));
+            line.appendChild(b);
+            line.appendChild(document.createTextNode(" · "));
+            var when = el("span", "hist-when", fmtDate(h.at));
+            line.appendChild(when);
+            body.appendChild(line);
+            if (h.remark) {
+              var r = el("div", "hist-remark");
+              var rk = el("span", "k", t("officerRemark") + ": ");
+              rk.style.color = "var(--muted)"; rk.style.fontWeight = "600";
+              r.appendChild(rk);
+              r.appendChild(document.createTextNode(h.remark));
+              body.appendChild(r);
+            }
+            item.appendChild(body);
+            hist.appendChild(item);
+          });
+          card.appendChild(hist);
+        }
+
+        if (forOfficer) card.appendChild(officerControls(c));
+        return card;
+      }
+
+      /* ================= Filing ================= */
+      function genId(list) {
+        var id, tries = 0;
+        do {
+          id = "SS-" + new Date().getFullYear() + "-" + String(Math.floor(100000 + Math.random() * 900000));
+          tries++;
+        } while (tries < 20 && list.some(function (c) { return c.id === id; }));
+        return id;
+      }
+      function recentCountForMobile(list, mobile) {
+        var hourAgo = Date.now() - 3600000;
+        return list.filter(function (c) { return c.mobile === mobile && c.createdAt > hourAgo; }).length;
+      }
+      function onFileSubmit(ev) {
+        ev.preventDefault();
+        var category = $("f-category").value;
+        var ward = cleanText($("f-ward").value, 60);
+        var location = cleanText($("f-location").value, 120);
+        var desc = cleanMultiline($("f-desc").value, 500);
+        var mobile = normaliseMobile($("f-mobile").value);
+        var ok = true;
+        showErr("err-category", ""); showErr("err-ward", ""); showErr("err-location", ""); showErr("err-desc", ""); showErr("err-mobile", "");
+        showErr("file-form-error", "");
+        if (!category || CATEGORIES.indexOf(category) === -1) { showErr("err-category", t("errCategory")); ok = false; }
+        if (!ward) { showErr("err-ward", t("errWard")); ok = false; }
+        if (!location) { showErr("err-location", t("errLocation")); ok = false; }
+        if (desc.length < 10) { showErr("err-desc", t("errDesc")); ok = false; }
+        if (!validMobile(mobile)) { showErr("err-mobile", t("errMobile")); ok = false; }
+        if (!ok) return;
+
+        var list = loadComplaints();
+        if (recentCountForMobile(list, mobile) >= 5) { showErr("file-form-error", t("errRate")); return; }
+
+        var now = Date.now();
+        var complaint = {
+          id: genId(list), category: category, ward: ward, location: location,
+          description: desc, mobile: mobile, status: "submitted", createdAt: now,
+          history: [{ status: "submitted", remark: "", at: now }]
+        };
+        list.unshift(complaint);
+        saveComplaints(list);
+        lastFiledId = complaint.id;
+        $("receipt-id").textContent = complaint.id;
+        $("file-card").classList.add("hidden");
+        $("receipt-card").classList.remove("hidden");
+        $("receipt-card").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      /* ================= Tracking ================= */
+      function findComplaints(query) {
+        var list = loadComplaints();
+        var q = cleanText(query, 20);
+        var digits = normaliseMobile(q);
+        if (validMobile(digits)) return list.filter(function (c) { return c.mobile === digits; });
+        var qu = q.toUpperCase();
+        return list.filter(function (c) { return c.id.toUpperCase() === qu; });
+      }
+      function renderTrackResults(results) {
+        var box = $("track-results");
+        box.textContent = "";
+        if (!results) return;
+        if (!results.length) {
+          var empty = el("div", "empty");
+          empty.appendChild(el("strong", null, t("notFoundTitle")));
+          empty.appendChild(el("div", null, t("notFoundMsg")));
+          box.appendChild(empty);
+          return;
+        }
+        box.appendChild(el("h2", null, t("trackResultsTitle") + " (" + results.length + ")"));
+        results.forEach(function (c) { box.appendChild(complaintCard(c, false)); });
+      }
+      function onTrackSubmit(ev) {
+        ev.preventDefault();
+        var q = cleanText($("t-query").value, 20);
+        showErr("err-track", "");
+        var digits = normaliseMobile(q);
+        if (!q || (!validMobile(digits) && !/^ss-\d{4}-\d{6}$/i.test(q))) {
+          showErr("err-track", t("errTrackInput"));
+          renderTrackResults(null);
+          return;
+        }
+        lastTrackQuery = q;
+        renderTrackResults(findComplaints(q));
+      }
+
+      /* ================= Officer PIN ================= */
+      function getGuard() { return lsGet(K_GUARD, { fails: 0, lockedUntil: 0 }); }
+      function setGuard(g) { lsSet(K_GUARD, g); }
+      function randomSalt() {
+        var a = new Uint8Array(8);
+        if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a);
+        else for (var i = 0; i < a.length; i++) a[i] = Math.floor(Math.random() * 256);
+        return Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+      }
+      function hashPin(pin, salt) {
+        var input = salt + ":" + pin;
+        if (window.crypto && crypto.subtle && crypto.subtle.digest) {
+          return crypto.subtle.digest("SHA-256", new TextEncoder().encode(input)).then(function (buf) {
+            return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+          });
+        }
+        /* Fallback (non-secure contexts): FNV-1a — still never stores the PIN itself. */
+        var h1 = 0x811c9dc5, h2 = 0x01000193;
+        for (var i = 0; i < input.length; i++) { h1 = Math.imul(h1 ^ input.charCodeAt(i), 0x01000193) >>> 0; h2 = (h2 * 33 + input.charCodeAt(i)) >>> 0; }
+        return Promise.resolve(h1.toString(16) + "-" + h2.toString(16));
+      }
+      function refreshOfficerGate() {
+        var hasPin = !!lsGet(K_PIN, null);
+        $("pin-set-card").classList.toggle("hidden", hasPin || officerUnlocked);
+        $("pin-enter-card").classList.toggle("hidden", !hasPin || officerUnlocked);
+        $("dashboard").classList.toggle("hidden", !officerUnlocked);
+        if (officerUnlocked) renderDashboard();
+      }
+      function onPinSet(ev) {
+        ev.preventDefault();
+        showErr("pin-set-error", "");
+        var p1 = $("p-new").value.replace(/\D/g, ""), p2 = $("p-confirm").value.replace(/\D/g, "");
+        if (!/^\d{4,6}$/.test(p1)) { showErr("pin-set-error", t("errPinShort")); return; }
+        if (p1 !== p2) { showErr("pin-set-error", t("errPinMismatch")); return; }
+        var salt = randomSalt();
+        hashPin(p1, salt).then(function (hash) {
+          lsSet(K_PIN, { salt: salt, hash: hash });
+          setGuard({ fails: 0, lockedUntil: 0 });
+          officerUnlocked = true;
+          $("p-new").value = ""; $("p-confirm").value = "";
+          refreshOfficerGate();
+        });
+      }
+      function onPinEnter(ev) {
+        ev.preventDefault();
+        showErr("pin-enter-error", "");
+        var guard = getGuard();
+        var now = Date.now();
+        if (guard.lockedUntil && guard.lockedUntil > now) {
+          var mins = Math.ceil((guard.lockedUntil - now) / 60000);
+          showErr("pin-enter-error", t("errPinLocked").replace("{m}", mins));
+          return;
+        }
+        var stored = lsGet(K_PIN, null);
+        if (!stored) { refreshOfficerGate(); return; }
+        var pin = $("p-pin").value.replace(/\D/g, "");
+        hashPin(pin, stored.salt).then(function (hash) {
+          if (hash === stored.hash) {
+            setGuard({ fails: 0, lockedUntil: 0 });
+            officerUnlocked = true;
+            $("p-pin").value = "";
+            refreshOfficerGate();
+          } else {
+            guard.fails = (guard.fails || 0) + 1;
+            if (guard.fails >= 5) {
+              guard.lockedUntil = Date.now() + 15 * 60000;
+              guard.fails = 0;
+              setGuard(guard);
+              showErr("pin-enter-error", t("errPinLocked").replace("{m}", 15));
+            } else {
+              setGuard(guard);
+              showErr("pin-enter-error", t("errPinWrong").replace("{n}", 5 - guard.fails));
+            }
+          }
+        });
+      }
+
+      /* ================= Officer dashboard ================= */
+      function renderDashboard() {
+        var list = loadComplaints();
+        $("stat-total").textContent = list.length;
+        $("stat-submitted").textContent = list.filter(function (c) { return c.status === "submitted"; }).length;
+        $("stat-progress").textContent = list.filter(function (c) { return c.status === "progress"; }).length;
+        $("stat-resolved").textContent = list.filter(function (c) { return c.status === "resolved"; }).length;
+
+        var catBox = $("cat-stats");
+        catBox.textContent = "";
+        var max = 0;
+        CATEGORIES.forEach(function (c) {
+          var n = list.filter(function (x) { return x.category === c; }).length;
+          if (n > max) max = n;
+        });
+        CATEGORIES.forEach(function (c) {
+          var n = list.filter(function (x) { return x.category === c; }).length;
+          var row = el("div", "cat-row");
+          row.appendChild(el("span", "cat-name", t("cat_" + c)));
+          var wrap = el("div", "bar-wrap");
+          var bar = el("div", "bar");
+          bar.style.width = max ? Math.round((n / max) * 100) + "%" : "0%";
+          wrap.appendChild(bar);
+          row.appendChild(wrap);
+          row.appendChild(el("span", "cat-num", String(n)));
+          catBox.appendChild(row);
+        });
+
+        renderOfficerList();
+      }
+      function renderOfficerList() {
+        var list = loadComplaints();
+        var fs = $("flt-status").value, fc = $("flt-category").value;
+        var filtered = list.filter(function (c) {
+          return (!fs || c.status === fs) && (!fc || c.category === fc);
+        });
+        var box = $("officer-list");
+        box.textContent = "";
+        if (!list.length) { box.appendChild(el("div", "empty", t("noComplaintsOfficer"))); return; }
+        if (!filtered.length) { box.appendChild(el("div", "empty", t("noComplaintsFilter"))); return; }
+        filtered.forEach(function (c) { box.appendChild(complaintCard(c, true)); });
+      }
+      function officerControls(c) {
+        var wrap = el("div");
+        var grid = el("div", "officer-actions");
+        var f1 = el("div", "field");
+        var idS = "st-" + c.id, idR = "rm-" + c.id;
+        var lab1 = el("label", null, t("lblStatus")); lab1.setAttribute("for", idS);
+        var sel = document.createElement("select"); sel.id = idS;
+        STATUSES.forEach(function (s) {
+          var o = document.createElement("option");
+          o.value = s; o.textContent = t("status_" + s);
+          if (s === c.status) o.selected = true;
+          sel.appendChild(o);
+        });
+        f1.appendChild(lab1); f1.appendChild(sel);
+        var f2 = el("div", "field");
+        var lab2 = el("label", null, t("lblRemark")); lab2.setAttribute("for", idR);
+        var inp = document.createElement("input");
+        inp.type = "text"; inp.id = idR; inp.maxLength = 300; inp.setAttribute("placeholder", t("phRemark"));
+        f2.appendChild(lab2); f2.appendChild(inp);
+        var btn = el("button", "btn btn-primary btn-small", t("btnUpdate"));
+        btn.type = "button"; btn.style.width = "auto";
+        btn.addEventListener("click", function () { updateComplaint(c.id, sel.value, inp.value, msg); });
+        grid.appendChild(f1); grid.appendChild(f2); grid.appendChild(btn);
+        wrap.appendChild(grid);
+        var msg = el("div", "updated-msg", t("updatedOk"));
+        wrap.appendChild(msg);
+        return wrap;
+      }
+      function updateComplaint(id, newStatus, remarkRaw, msgEl) {
+        if (STATUSES.indexOf(newStatus) === -1) return;
+        var remark = cleanMultiline(remarkRaw, 300);
+        var list = loadComplaints();
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === id) {
+            if (list[i].status !== newStatus || remark) {
+              list[i].status = newStatus;
+              list[i].history.push({ status: newStatus, remark: remark, at: Date.now() });
+            }
+            break;
+          }
+        }
+        saveComplaints(list);
+        renderDashboard();
+        if (lastTrackQuery) renderTrackResults(findComplaints(lastTrackQuery));
+        flashUpdated(id);
+      }
+      function flashUpdated(id) {
+        var sel = document.getElementById("st-" + id);
+        if (sel) {
+          var card = sel.closest(".card");
+          if (card) {
+            var m = card.querySelector(".updated-msg");
+            if (m) { m.classList.add("show"); setTimeout(function () { m.classList.remove("show"); }, 2500); }
+          }
+        }
+      }
+
+      /* ================= Wiring ================= */
+      document.querySelectorAll(".tabs button").forEach(function (b) {
+        b.addEventListener("click", function () { showTab(b.getAttribute("data-tab")); });
+      });
+      document.querySelectorAll(".lang-switch button").forEach(function (b) {
+        b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+      });
+      $("file-form").addEventListener("submit", onFileSubmit);
+      $("track-form").addEventListener("submit", onTrackSubmit);
+      $("pin-set-form").addEventListener("submit", onPinSet);
+      $("pin-enter-form").addEventListener("submit", onPinEnter);
+      $("btn-logout").addEventListener("click", function () { officerUnlocked = false; refreshOfficerGate(); });
+      $("flt-status").addEventListener("change", renderOfficerList);
+      $("flt-category").addEventListener("change", renderOfficerList);
+      $("btn-file-another").addEventListener("click", function () {
+        $("file-form").reset();
+        buildCategorySelect($("f-category"), true);
+        $("receipt-card").classList.add("hidden");
+        $("file-card").classList.remove("hidden");
+      });
+      $("btn-track-this").addEventListener("click", function () {
+        if (!lastFiledId) return;
+        showTab("track");
+        $("t-query").value = lastFiledId;
+        lastTrackQuery = lastFiledId;
+        renderTrackResults(findComplaints(lastFiledId));
+      });
+      $("btn-copy-id").addEventListener("click", function () {
+        var btn = this;
+        function done() {
+          btn.textContent = t("copied");
+          setTimeout(function () { btn.textContent = t("btnCopyId"); }, 1800);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lastFiledId || "").then(done, function () {});
+        }
+      });
+
+      applyI18n();
+      refreshOfficerGate();
+    </script>
+  </body>
+</html>
